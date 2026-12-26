@@ -27,7 +27,7 @@ function isiOtomatis(x){
  awal:`Salam, doa, dan presensi.\nApersepsi: mengaitkan ${obj} dengan pengalaman murid.\nPertanyaan pemantik: "${LV.q}"\nPenyampaian tujuan pembelajaran.`,
  paham:`${LV.paham} tentang ${obj}, ${LV.catat}.`,aplik:`Murid berkelompok ${tugas}, kemudian berbagi hasilnya.`,
  l1:`Kriteria: pemahaman konsep, ketepatan hasil kerja, kerja sama, dan komunikasi (skor 1-4).`,
- l2:`Materi: ${nama}\nPokok bahasan: ${obj}.\n(Lengkapi dengan penjelasan dan contoh.)`,
+ l2:`Materi: ${nama}\nPokok bahasan: ${obj}.\n${typeof MATERI!=='undefined'&&MATERI[K().mapel]?'Materi esensial Fase D: '+MATERI[K().mapel]:'(Lengkapi dengan penjelasan dan contoh.)'}`,
  l3:`Tugas kelompok: ${tugas}.\nLangkah: 1) pahami tugas, 2) rencanakan, 3) kerjakan, 4) periksa dan sampaikan.\nPanduan jawaban: (lengkapi sesuai tugas).`,
  l4:LV.soal(obj)};
 }

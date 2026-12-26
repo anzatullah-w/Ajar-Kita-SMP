@@ -207,6 +207,7 @@ document.addEventListener('change',e=>{
  if(s.id==='berkas')return pulihkan(s);
  if(s.id==='f-tingkat')return;
  if(!k)return;
+ if(d.p==='sem'){D.p.sem=s.value;Object.values(D.kelas).forEach(isiPaket);sel=0}
  if(s.id==='stp')sel=+s.value;
  else if(s.id==='tgl')tgl=s.value||tgl;
  else if(s.id==='bank')(k.tp[sel][2]??={}).bank=s.value;
