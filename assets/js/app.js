@@ -133,6 +133,7 @@ function tambahKelas(){
  let id=`${nama} · ${mapel}`;while(D.kelas[id]||!aman(id)||Object.keys(D.ab).some(k=>k.startsWith(id+'|')))id+=' *';
  const kembar=Object.values(D.kelas).find(k=>k.nama.toLowerCase()===nama.toLowerCase()&&k.siswa.length);
  D.kelas[id]={nama,mapel,tingkat,fase:faseDari(tingkat),jpw:num($('#f-jpw').value,2,60),menit:menitDari(tingkat),cp:'',tp:[],siswa:kembar?[...kembar.siswa]:[]};
+ isiPaket(D.kelas[id]);
  D.cur=id;sel=0;return true;
 }
 const namaFile=s=>s.replace(/[\\/:*?"<>|·]+/g,'-').replace(/\s+/g,'_');
@@ -170,8 +171,8 @@ document.addEventListener('click',e=>{
  if(a==='del'){if(!confirm(`Hapus TP ${+i+1} beserta modul ajarnya?`))return;k.tp.splice(i,1)}
  if(a==='copy'){
   if(!k.tp.length)return say('Belum ada TP untuk disalin.');
-  let c=0;for(const[id,x]of Object.entries(D.kelas))if(id!==D.cur&&x.mapel===k.mapel&&x.fase===k.fase&&!x.tp.some(y=>!y[0].startsWith('Contoh'))){x.cp=k.cp;x.tp=JSON.parse(JSON.stringify(k.tp));c++}
-  say(c?`CP dan TP disalin ke ${c} kelas.`:'Tidak ada kelas paralel (mapel dan fase sama) yang masih kosong.')}
+  let c=0;for(const[id,x]of Object.entries(D.kelas))if(id!==D.cur&&x.mapel===k.mapel&&x.tingkat===k.tingkat&&masihDraf(x)){x.cp=k.cp;x.tp=JSON.parse(JSON.stringify(k.tp));c++}
+  say(c?`CP dan TP disalin ke ${c} kelas.`:'Tidak ada kelas paralel (mapel dan tingkat sama) yang masih kosong.')}
  if(a==='wk')off()[i]=!off()[i];
  if(a==='auto'){const x=k.tp[sel],m=x[2]??={};let c=0;for(const[f,v]of Object.entries(isiOtomatis(x)))if(!m[f]){m[f]=v;c++}say(c?`${c} kolom terisi. Periksa dan sesuaikan sebelum diunduh.`:'Semua kolom sudah berisi, tidak ada yang ditimpa.')}
  if(a==='ab'){const r=D.ab[key]??={s:{},j:''},nx={undefined:'S',S:'I',I:'A'}[r.s[n]];nx?r.s[n]=nx:delete r.s[n]}
@@ -234,4 +235,5 @@ async function pulihkan(input){
   d.onb=true;D=d;sel=0;tab='home';save();draw();say('Data berhasil dipulihkan.');
  }catch(e){say('File ini bukan cadangan yang valid atau tidak berisi kelas SMP.')}
 }
+Object.values(D.kelas).forEach(isiPaket);
 draw();
